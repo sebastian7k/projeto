@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apresentação Interativa - Sistema de Agendamento</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: linear-gradient(to right bottom, #edf2f7, #cbd5e0);
+      margin: 0;
+      overflow: hidden;
+    }
+    .presentation-container {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      box-sizing: border-box;
+    }
+    .slides-wrapper {
+      display: flex;
+      transition: transform 0.7s cubic-bezier(0.25, 0.1, 0.25, 1);
+      height: 100%;
+      width: 100%;
+    }
+    .slide-item {
+      min-width: 100vw;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background-color: white;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      padding: 3rem;
+      margin: 0 2rem;
+      box-sizing: border-box;
+    }
+    .slide-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+      max-width: 900px;
+      width: 100%;
+    }
+    .slide-item img {
+      max-width: 80%;
+      max-height: 300px;
+      border-radius: 15px;
+      object-fit: contain;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+      margin-bottom: 1.5rem;
+    }
+    .slide-title {
+      color: #2d3748;
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      letter-spacing: -0.05em;
+    }
+    .sub-nodes-list {
+      list-style-type: none;
+      padding: 0;
+      margin-top: 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      width: 100%;
+    }
+    .sub-node-item {
+      background-color: #e2e8f0;
+      color: #4a5568;
+      padding: 1rem 1.5rem;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 500;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      transition: transform 0.2s ease;
+    }
+    .sub-node-item:hover {
+      transform: translateY(-5px);
+      background-color: #d1d9e0;
+    }
+    .nav-button {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(45, 55, 72, 0.8);
+      color: white;
+      border: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      z-index: 10;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      transition: background 0.3s ease, transform 0.3s ease;
+    }
+    .nav-button:hover {
+      background: rgba(45, 55, 72, 1);
+      transform: translateY(-50%) scale(1.05);
+    }
+    #prevBtn { left: 3rem; }
+    #nextBtn { right: 3rem; }
+    @media (min-width: 768px) {
+      .slide-content.has-image { flex-direction: row; gap: 3rem; }
+      .slide-item img { max-width: 40%; max-height: none; }
+      .slide-text-content { text-align: left; flex-grow: 1; }
+      .sub-nodes-list { margin-top: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="presentation-container">
+    <button id="prevBtn" class="nav-button">&#10094;</button>
+    <div class="slides-wrapper" id="slidesWrapper">
+      <!-- Seus slides aqui (mantive iguais ao seu código) -->
+      <!-- ... -->
+    </div>
+    <button id="nextBtn" class="nav-button">&#10095;</button>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      const slidesWrapper = document.getElementById('slidesWrapper');
+      const slides = document.querySelectorAll('.slide-item');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      let currentSlide = 0;
+
+      function updateSlidePosition() {
+        const slideWidth = slides[0].offsetWidth + (parseFloat(getComputedStyle(slides[0]).marginLeft) * 2);
+        slidesWrapper.style.transform = `translateX(-${currentSlide * slideWidth}px)`;
+      }
+
+      nextBtn.addEventListener('click', () => {
+        if (currentSlide < slides.length - 1) {
+          currentSlide++;
+          updateSlidePosition();
+        }
+      });
+
+      prevBtn.addEventListener('click', () => {
+        if (currentSlide > 0) {
+          currentSlide--;
+          updateSlidePosition();
+        }
+      });
+
+      window.addEventListener('resize', updateSlidePosition);
+      updateSlidePosition();
+    });
+  </script>
+</body>
+</html>

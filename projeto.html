@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa Mental Estilo Canva - Sistema de Agendamento</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f7f9fc;
+        }
+
+        .mindmap-container {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: auto;
+            padding: 2rem;
+        }
+
+        .mindmap {
+            position: relative;
+        }
+
+        .central-topic {
+            position: relative;
+            background-color: #4A4E69;
+            color: white;
+            padding: 1.5rem 2rem;
+            border-radius: 1.5rem;
+            font-weight: 600;
+            font-size: 1.25rem;
+            text-align: center;
+            width: 250px;
+            box-shadow: 0 10px 20px rgba(74, 78, 105, 0.2);
+            z-index: 10;
+        }
+
+        .branch {
+            position: absolute;
+            z-index: 5;
+            transition: transform 0.3s ease-in-out;
+        }
+        
+        .main-node {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            background-color: #ffffff;
+            color: #22223B;
+            padding: 1rem 1.5rem;
+            border-radius: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+            border: 1px solid #e2e8f0;
+            transition: all 0.2s ease-in-out;
+            width: 280px;
+        }
+
+        .main-node:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .main-node.active {
+             box-shadow: 0 8px 25px rgba(74, 78, 105, 0.15);
+        }
+
+        .node-icon {
+            flex-shrink: 0;
+            width: 24px;
+            height: 24px;
+            color: #9A8C98;
+        }
+        
+        .main-node.active .node-icon {
+            color: #4A4E69;
+        }
+
+        .sub-nodes {
+            display: none;
+            list-style: none;
+            padding-left: 1.5rem;
+            margin-top: 0.75rem;
+            border-left: 2px solid #C9ADA7;
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+        }
+
+        .sub-nodes li {
+            color: #4A4E69;
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+            position: relative;
+        }
+        
+        .sub-nodes li::before {
+            content: '•';
+            color: #9A8C98;
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+        }
+
+        #mindmap-svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+        
+        #mindmap-svg path {
+            stroke: #C9ADA7;
+            stroke-width: 2px;
+            fill: none;
+        }
+
+        /* Mobile layout */
+        @media (max-width: 1024px) {
+            .mindmap-container {
+                padding: 1rem;
+            }
+            .mindmap {
+                position: static;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 1.5rem;
+            }
+            .branch {
+                position: static;
+                width: 100%;
+                max-width: 400px;
+            }
+            #mindmap-svg {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="mindmap-container">
+        <div class="mindmap" id="mindmap">
+            <svg id="mindmap-svg"></svg>
+            <div class="central-topic" id="central-topic">Sistema de Agendamento paara pequenas empresas</div>
+
+            <div class="branch" id="branch-problema">
+                <div class="main-node">
+                    <svg class="node-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                    <span>O Problema</span>
+                </div>
+                <ul class="sub-nodes">
+                    <li>Marcação em papel/WhatsApp → confusão</li>
+                    <li>Atrasos e sobreposição de horários</li>
+                    <li>Difícil controle da agenda</li>
+                    <li>Clientes esquecem os horários</li>
+                </ul>
+            </div>
+            
+            <div class="branch" id="branch-objetivo">
+                <div class="main-node">
+                     <svg class="node-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+                    <span>Objetivo</span>
+                </div>
+                 <ul class="sub-nodes">
+                    <li>Criar sistema simples e acessível</li>
+                    <li>Facilitar a gestão de horários</li>
+                    <li>Aumentar a satisfação do cliente</li>
+                </ul>
+            </div>
+
+            <div class="branch" id="branch-funcionalidades">
+                <div class="main-node">
+                   <svg class="node-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-4.44a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8.88Z"></path><path d="M15 2v6h6"></path><path d="m14.5 12.5-5 5"></path><path d="m14.5 17.5-5-5"></path></svg>
+                    <span>Funcionalidades</span>
+                </div>
+                 <ul class="sub-nodes">
+                    <li>Cadastro de clientes e serviços</li>
+                    <li>Agenda visual para o dono</li>
+                    <li>Agendamento online pelos clientes</li>
+                    <li>Lembretes automáticos (push/email)</li>
+                    <li>Relatórios básicos de atendimento</li>
+                </ul>
+            </div>
+
+            <div class="branch" id="branch-diferenciais">
+                <div class="main-node">
+                    <svg class="node-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17.5 9 12l-6-5.5"></path><path d="m13 17.5 6-5.5-6-5.5"></path></svg>
+                    <span>Diferenciais</span>
+                </div>
+                 <ul class="sub-nodes">
+                    <li>Foco em pequenos negócios</li>
+                    <li>Simples, rápido e de baixo custo</li>
+                    <li>Notificações para reduzir faltas</li>
+                    <li>Interface amigável (sem burocracia)</li>
+                </ul>
+            </div>
+
+            <div class="branch" id="branch-tecnologias">
+                <div class="main-node">
+                    <svg class="node-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline><line x1="12" y1="20" x2="12" y2="4"></line></svg>
+                    <span>Tecnologias</span>
+                </div>
+                 <ul class="sub-nodes">
+                    <li>Backend: Java / Python / Node.js</li>
+                    <li>Banco de Dados: MySQL / PostgreSQL</li>
+                    <li>Frontend: React ou Angular</li>
+                    <li>Mobile: Flutter ou Nativo</li>
+                </ul>
+            </div>
+            
+             <div class="branch" id="branch-metodologia">
+                <div class="main-node">
+                     <svg class="node-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12"></path><path d="m17 12 -5-3-5 3"></path><path d="m7 21 5-3 5 3"></path></svg>
+                    <span>Metodologia</span>
+                </div>
+                 <ul class="sub-nodes">
+                    <li>Levantamento de requisitos</li>
+                    <li>Análise de soluções existentes</li>
+                    <li>Desenvolvimento incremental (MVP)</li>
+                    <li>Testes com usuários reais</li>
+                </ul>
+            </div>
+            
+            <div class="branch" id="branch-resultados">
+                <div class="main-node">
+                    <svg class="node-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><path d="M15 12H3"></path></svg>
+                    <span>Resultados Esperados</span>
+                </div>
+                 <ul class="sub-nodes">
+                    <li>Redução de atrasos e confusões</li>
+                    <li>Maior organização para donos</li>
+                    <li>Clientes mais satisfeitos</li>
+                    <li>Sistema funcional e pronto para expansão</li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const mindmap = document.getElementById('mindmap');
+            const centralTopic = document.getElementById('central-topic');
+            const branches = Array.from(document.querySelectorAll('.branch'));
+            const svgContainer = document.getElementById('mindmap-svg');
+
+            function positionNodes() {
+                if (window.innerWidth <= 1024) {
+                    branches.forEach(branch => {
+                        branch.style.transform = '';
+                    });
+                    svgContainer.innerHTML = '';
+                    return;
+                }
+
+                const radius = Math.min(mindmap.offsetWidth / 2, mindmap.offsetHeight / 2) * 0.9;
+                const angleStep = (2 * Math.PI) / branches.length;
+                
+                const centralRect = centralTopic.getBoundingClientRect();
+                const mindmapRect = mindmap.getBoundingClientRect();
+
+                const center = {
+                    x: centralRect.left - mindmapRect.left + centralRect.width / 2,
+                    y: centralRect.top - mindmapRect.top + centralRect.height / 2,
+                };
+
+                let svgPaths = '';
+
+                branches.forEach((branch, index) => {
+                    const angle = index * angleStep - (Math.PI / 2); // Start from top
+                    const isLeftSide = angle > Math.PI / 2 && angle < 3 * Math.PI / 2;
+                    
+                    const branchWidth = branch.querySelector('.main-node').offsetWidth;
+                    const effectiveRadius = 350 + (branchWidth / 2);
+
+
+                    const x = center.x + effectiveRadius * Math.cos(angle);
+                    const y = center.y + effectiveRadius * Math.sin(angle);
+                    
+                    branch.style.left = `${x - branch.offsetWidth / 2}px`;
+                    branch.style.top = `${y - branch.offsetHeight / 2}px`;
+
+                    const subNodes = branch.querySelector('.sub-nodes');
+                    if(subNodes) {
+                       subNodes.style.textAlign = isLeftSide ? 'right' : 'left';
+                       subNodes.style.borderLeft = isLeftSide ? 'none' : '2px solid #C9ADA7';
+                       subNodes.style.borderRight = isLeftSide ? '2px solid #C9ADA7' : 'none';
+                       subNodes.style.paddingLeft = isLeftSide ? '0' : '1.5rem';
+                       subNodes.style.paddingRight = isLeftSide ? '1.5rem' : '0';
+                    }
+                    
+                    // Draw lines
+                    const nodeRect = branch.querySelector('.main-node').getBoundingClientRect();
+                    const targetX = nodeRect.left - mindmapRect.left + (isLeftSide ? nodeRect.width : 0);
+                    const targetY = nodeRect.top - mindmapRect.top + nodeRect.height / 2;
+                    
+                    const startX = center.x + (centralTopic.offsetWidth / 2 + 10) * (isLeftSide ? -1 : 1);
+
+                    svgPaths += `<path d="M ${startX} ${center.y} Q ${startX} ${targetY}, ${targetX} ${targetY}" />`;
+                });
+                 svgContainer.innerHTML = svgPaths;
+            }
+
+            branches.forEach(branch => {
+                const mainNode = branch.querySelector('.main-node');
+                const subNodes = branch.querySelector('.sub-nodes');
+
+                mainNode.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const isVisible = subNodes.style.display === 'block';
+
+                    // Close all others
+                    document.querySelectorAll('.sub-nodes').forEach(sn => sn.style.display = 'none');
+                    document.querySelectorAll('.main-node').forEach(mn => mn.classList.remove('active'));
+                    
+                    // Toggle current
+                    if (!isVisible) {
+                        subNodes.style.display = 'block';
+                        mainNode.classList.add('active');
+                    }
+                });
+            });
+
+            window.addEventListener('resize', positionNodes);
+            // Use a small timeout to ensure fonts and elements are loaded before positioning
+            setTimeout(positionNodes, 100);
+        });
+    </script>
+</body>
+</html>
